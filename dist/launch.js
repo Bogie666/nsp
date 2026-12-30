@@ -13,7 +13,7 @@ function holdings(){
  return rows.length?'<h3>Mined tokens · Practice</h3>'+rows.join(''):''
 }
 function showGame(mode){
- clearCatPoses()
+ clearMascotPoses()
  const mine=mode==='mining'
  s.mode=mine?'mining':'trade'
  $('play').toggleAttribute('aria-current',!mine)

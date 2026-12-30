@@ -128,7 +128,7 @@ function tick(force=false){
  }
  const price=m.read(now),delta=price-m.read(id*span)
  write('lead',delta>0?'Longs are winning':delta<0?'Shorts are winning':'Price is tied')
- $('lead').className=delta===0?'':color(+(delta<0));$('champ').classList.toggle('tux',delta<0)
+ $('lead').className=delta===0?'':color(+(delta<0));$('champ').classList.toggle('bear',delta<0)
  cards[0].classList.toggle('falling',delta<0)
  write('price',money(price))
  if(now>expires)$('notice').hidden=true

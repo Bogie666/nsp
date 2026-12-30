@@ -14,14 +14,13 @@ const paths={
  flame:'M12 22q-12-2-6-15l3 4q5-4 2-10 11 8 7 14l2-2q0 8-8 9ZM12 22q-5-2 0-8 5 6 0 8Z'
 }
 function icon(id){
- if(id==='coin')return '<svg viewBox="0 0 32 32"><image href="coin.svg" width="32" height="32"/></svg>'
  if(['higher','lower'].includes(id))return '<svg viewBox="0 0 24 24"><path transform="'+(id==='lower'?'translate(0,24) scale(1,-1)':'')+'" d="M1 17l8-8 5 5 8-9m-7 0h7v7" stroke-width="2.8" stroke="currentColor" fill="none" stroke-linejoin="round" stroke-linecap="round"/></svg>'
  return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[id]+'"/></svg>'
 }
 document.querySelectorAll('[data-i]').forEach(e=>e.innerHTML=icon(e.dataset.i))
 function token(m){
  if(m.logo && /^data:image\/(?:png|webp|jpeg);base64,[A-Za-z0-9+/=]+$/.test(m.logo))return '<img class="tokenLogo" alt="" src="'+m.logo+'">'
- if(m.symbol==='COYN'&&!m.custom)return icon('coin')
+ if(m.symbol==='COYN'&&!m.custom)return '<img class="tokenLogo" alt="" src="token.png">'
  let sym=m.symbol
  let marks={
  SOL:'<path fill="#38f7be" d="M9 7h18l-4 4H5z"/><path fill="#4ba6ea" d="M5 14h18l4 4H9z"/><path fill="#ab63ff" d="M9 21h18l-4 4H5z"/>',

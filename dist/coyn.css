@@ -38,22 +38,24 @@ dialog{border-top:2px solid #c3ff4299}
  #coins button>svg{width:17px;height:17px}
 }
 
-/* One square cell per kitten, shared by Flip and Mine. */
-.cat{
+/* Each mascot has a column. The three rows are idle, win and loss. */
+.mascot{
  display:block;flex:none;aspect-ratio:1;
- background:url(cats.png) no-repeat left center / 300% 100%;
+ background:url(mascots.webp) no-repeat var(--column,0%) var(--row,0%) / 300% 300%;
 }
-.cat.tux{background-position:50.5% center;clip-path:inset(0 0 2% .8%)}
-.cat.calico{background-position:right center;clip-path:inset(0 0 2% .4%)}
-.cave .calico{
- position:absolute;bottom:-3%;right:3%;height:98%;max-width:44%;z-index:-1;
+.mascot.bear{--column:50%}
+.mascot.digger{--column:100%}
+.mascot[data-mood=win]{--row:50%}
+.mascot[data-mood=loss]{--row:100%}
+.cave .digger{
+ position:absolute;bottom:0;right:2%;height:100%;width:auto;max-width:44%;z-index:-1;
  filter:drop-shadow(0 0 12px #a369ff66)
 }
 @media(max-width:760px){
- .cave .calico{right:6%;height:104%;bottom:-6%;max-width:22%}
+ .cave .digger{right:5%;max-width:22%}
 }
 @media(max-width:365px){
- .cave .calico{right:3%}
+ .cave .digger{right:2%}
  .cave{gap:9px}
- .calls .cat{width:43%}
+ .calls .mascot{width:43%}
 }

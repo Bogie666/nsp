@@ -117,25 +117,25 @@ test('the COYN practice market is shared and preserves existing custom tickers',
  assert.deepEqual(Engine.withCoyn([custom]),[custom])
  assert.deepEqual(defaults,snapshot)
 })
-const {catOutcome}=require('./dist/reactions')
+const {mascotOutcome}=require('./dist/reactions')
 test('Flip reacts to the selected side and stays neutral for refunds',()=>{
  for(let side of [0,1]){
-  const bet={amount:10000,side},cat=side?'tux':'tabby'
+  const bet={amount:10000,side},mascot=side?'bear':'bull'
   for(const [end,mood] of [[1,'neutral'],[0,side?'win':'loss'],[2,side?'loss':'win']]){
-   assert.deepEqual(catOutcome(R.payout(bet,[20000,30000],1,end)),{cat,mood})
+   assert.deepEqual(mascotOutcome(R.payout(bet,[20000,30000],1,end)),{mascot,mood})
   }
   const pool=[0,0];pool[side]=10000
-  assert.equal(catOutcome(R.payout(bet,pool,1,2)).mood,'neutral')
+  assert.equal(mascotOutcome(R.payout(bet,pool,1,2)).mood,'neutral')
  }
 })
-test('Mine uses the calico for both block hits and misses',()=>{
+test('Mine uses the digger for both block hits and misses',()=>{
  const s=sandbox()
  const winner=M.winner(s,'SOL',0)
  M.deploy(s,defaults[0],[winner],10000,1,0,0)
  const hit=M.settle(s,60000)[0]
- assert.deepEqual(catOutcome(hit),{cat:'calico',mood:'win'})
+ assert.deepEqual(mascotOutcome(hit),{mascot:'digger',mood:'win'})
  M.deploy(s,defaults[0],[(M.winner(s,'SOL',1)+1)%25],10000,1,1,60000)
- assert.deepEqual(catOutcome(M.settle(s,120000)[0]),{cat:'calico',mood:'loss'})
+ assert.deepEqual(mascotOutcome(M.settle(s,120000)[0]),{mascot:'digger',mood:'loss'})
 })
 const Draw=require('./dist/draw')
 test('the shuffle visits distinct nonwinning blocks and stops on the true winner at zero',()=>{

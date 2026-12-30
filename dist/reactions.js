@@ -1,26 +1,26 @@
 'use strict'
-// The selected cat follows the player's call, independently of the next live price.
-function catOutcome(r){
- if(typeof r.hit==='boolean')return {cat:'calico',mood:r.hit?'win':'loss'}
- return {cat:r.side===1?'tux':'tabby',mood:r.result==='Won'?'win':r.result==='Lost'?'loss':'neutral'}
+// The selected mascot follows the player's call, independently of the next live price.
+function mascotOutcome(r){
+ if(typeof r.hit==='boolean')return {mascot:'digger',mood:r.hit?'win':'loss'}
+ return {mascot:r.side===1?'bear':'bull',mood:r.result==='Won'?'win':r.result==='Lost'?'loss':'neutral'}
 }
-function clearCatPoses(){
+function clearMascotPoses(){
  document.querySelectorAll('.calls [data-mood],.cave [data-mood]').forEach(el=>delete el.dataset.mood)
 }
-function portrait(cat,mood){
+function portrait(mascot,mood){
  const wrap=document.createElement('span')
  wrap.className='portrait'
  wrap.setAttribute('aria-hidden','true')
  wrap.dataset.effect=mood
  const face=document.createElement('i')
- face.className='cat '+cat
+ face.className='mascot '+mascot
  face.dataset.mood=mood
  wrap.append(face)
  if(mood==='win')for(let i=0;i<4;i++)wrap.append(document.createElement('i'))
  return wrap
 }
 function showOutcome(r,count){
- const {cat,mood}=catOutcome(r),mine=cat==='calico'
+ const {mascot,mood}=mascotOutcome(r),mine=mascot==='digger'
  const panel=$('outcomes'),type=mine?'mine':'flip'
  // At a minute boundary both games can finish together. Give each its own result.
  panel.querySelector('[data-type="'+type+'"]')?.remove()
@@ -39,29 +39,29 @@ function showOutcome(r,count){
   bonus.textContent='+'+sol(r.bonus,6)+' $'+r.unit
   copy.append(bonus)
  }
- card.append(portrait(cat,mood),copy)
+ card.append(portrait(mascot,mood),copy)
  panel.append(card)
  setTimeout(()=>card.remove(),3300)
  if(mood==='neutral'||r.symbol!==m.symbol||mine!==(s.mode==='mining'))return
- const target=document.querySelector(mine?'.cave .cat':r.side?'#short .cat':'#long .cat')
+ const target=document.querySelector(mine?'.cave .mascot':r.side?'#short .mascot':'#long .mascot')
  target.dataset.mood=mood
  setTimeout(()=>delete target.dataset.mood,2450)
 }
 function previewReactions(){
- modal('preview','Cat reactions',
-  '<div id="catLineup"></div><div class="tryPoses"><button data-pose="win">Win</button><button data-pose="loss">Loss</button></div>')
- const cats=[['tabby','Long'],['tux','Short'],['calico','Mine']]
+ modal('preview','Coin reactions',
+  '<div id="mascotLineup"></div><div class="tryPoses"><button data-pose="neutral">Idle</button><button data-pose="win">Win</button><button data-pose="loss">Loss</button></div>')
+ const mascots=[['bull','Long'],['bear','Short'],['digger','Mine']]
  const buttons=$('inside').querySelectorAll('[data-pose]')
  function playPose(mood){
   buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.pose===mood)))
-  $('catLineup').replaceChildren(...cats.map(([cat,name])=>{
+  $('mascotLineup').replaceChildren(...mascots.map(([mascot,name])=>{
     const slot=document.createElement('div'),label=document.createElement('b')
     label.textContent=name
-    slot.append(portrait(cat,mood),label)
+    slot.append(portrait(mascot,mood),label)
     return slot
   }))
  }
  buttons.forEach(b=>b.onclick=()=>playPose(b.dataset.pose))
  playPose('win')
 }
-if(typeof module!=="undefined")module.exports={catOutcome}
+if(typeof module!=="undefined")module.exports={mascotOutcome}

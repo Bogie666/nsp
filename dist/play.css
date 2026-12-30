@@ -47,7 +47,7 @@ nav [aria-current]:after{content:"";position:absolute;bottom:0;width:100%;height
 .row{gap:12px}
 .leader,#pot{height:90px;gap:14px;padding:10px 22px}
 .leader{flex:1}
-.leader .cat{width:66px}
+.leader .mascot{width:66px}
 #pot{flex-direction:column;align-items:flex-start;justify-content:center;gap:3px;min-width:29%}
 .leader>div{display:grid;gap:3px}
 .leader strong,#pot strong{font:700 1.42rem Space;letter-spacing:-.6px;line-height:1.17}
@@ -92,7 +92,7 @@ h1,h2{font:700 1.55rem Space;letter-spacing:-.8px;margin:0}
 .calls #short{background:var(--red);color:#340817}
 .calls button span{display:flex;align-items:center;font-size:1.27rem;gap:8px;line-height:1.1}
 .calls b{font:700 2.1rem Space;letter-spacing:-1.2px;line-height:1.08}
-.calls .cat{position:absolute;width:auto;height:99%;right:4%;bottom:-4%;z-index:-1;filter:drop-shadow(0 8px 9px #0003)}
+.calls .mascot{position:absolute;width:auto;height:99%;right:4%;bottom:0;z-index:-1;filter:drop-shadow(0 8px 9px #0003)}
 #disclaimer{font-size:.8rem;line-height:1.45;text-align:center;margin:0;color:#b7bdca}
 .primary{height:46px;width:100%;background:var(--green);color:#091c13;border-radius:12px}
 #locked{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:4px 6px 4px 13px;background:#0e1217;border-radius:14px;height:51px;margin-bottom:18px}
@@ -126,7 +126,7 @@ dialog::backdrop{background:#03060bce;backdrop-filter:blur(6px)}
 #inside h3{font:700 1rem Space;color:white}
 @media(max-width:1100px){
  .wrap{width:95%}.head{gap:30px}nav{gap:19px}.tools{gap:10px}.practice{display:none}
- .ticket{padding:19px}.calls .cat{right:3%}
+ .ticket{padding:19px}.calls .mascot{right:3%}
  #coins button{padding:0 7px}#more{padding-inline:17px}
 }
 @media(max-width:930px){
@@ -135,7 +135,7 @@ dialog::backdrop{background:#03060bce;backdrop-filter:blur(6px)}
  .ticket{min-height:475px;gap:14px;padding:14px}
  .calls button{padding:10px 14px;height:96px}.summary{font-size:.82rem}
  .head{gap:22px}nav>*{font-size:.85rem}nav{gap:14px}nav i[data-i]{display:none}
- #pot,.leader{padding:8px 12px;height:73px;gap:8px}.leader .cat{width:50px}
+ #pot,.leader{padding:8px 12px;height:73px;gap:8px}.leader .mascot{width:50px}
  .leader strong,#pot strong{font-size:1.14rem}
  #price,#pot span{font-size:.88rem}
  h1{font-size:1.28rem}
@@ -165,7 +165,7 @@ dialog::backdrop{background:#03060bce;backdrop-filter:blur(6px)}
  .row{gap:7px}
  .leader,#pot{height:clamp(60px,8.1dvh,78px);padding:7px 12px}
  .leader{gap:8px;padding-left:6px}
- .leader .cat{width:clamp(40px,6.4dvh,59px)}
+ .leader .mascot{width:clamp(40px,6.4dvh,59px)}
  .leader strong,#pot strong{font:700 clamp(1rem,4.45vw,1.26rem) Space;line-height:1.04;letter-spacing:-.45px}
  #pot{min-width:31%;gap:4px}
  #price,#pot span{font-size:.86rem}
@@ -186,7 +186,7 @@ dialog::backdrop{background:#03060bce;backdrop-filter:blur(6px)}
  .calls button span{gap:5px;font-size:clamp(1rem,4.6vw,1.3rem)}
  .calls button span i{height:18px;width:18px}
  .calls button b{font-size:clamp(1.35rem,5.85vw,1.9rem);letter-spacing:-.9px}
- .calls .cat{height:auto;width:46%;max-width:min(102px,10.7dvh);right:1%;bottom:-4%}
+ .calls .mascot{height:auto;width:46%;max-width:min(102px,10.7dvh);right:1%;bottom:0}
  #disclaimer{font-size:.76rem;line-height:1.2}
  #locked{height:calc(clamp(31px,4.4dvh,42px) + 8px);margin-bottom:9px;border-radius:11px;padding:3px 5px 3px 10px}
  #locked [role=status]{gap:1px}
@@ -199,13 +199,13 @@ dialog::backdrop{background:#03060bce;backdrop-filter:blur(6px)}
 }
 @media(max-width:392px){
  #more{padding:0 10px;font-size:.86rem}#coins button{font-size:.82rem;gap:4px}#coins button>svg{height:20px;width:20px}
- .leader .cat{width:39px}.leader strong,#pot strong{font-size:.99rem}
+ .leader .mascot{width:39px}.leader strong,#pot strong{font-size:.99rem}
  .tools{gap:4px}
  #sol{display:none}.pane .odds{font-size:.72rem}
- .calls button{padding-left:10px}.calls .cat{right:0}
+ .calls button{padding-left:10px}.calls .mascot{right:0}
 }
 @media(max-width:350px){
- #sound{display:none}.pane .odds span{flex-direction:column;gap:2px}.leader .cat{width:31px}.leader{gap:3px}.leader strong,#pot strong{font-size:.88rem}#pot{padding:5px 9px}#coins button>svg{width:17px;height:17px}
+ #sound{display:none}.pane .odds span{flex-direction:column;gap:2px}.leader .mascot{width:31px}.leader{gap:3px}.leader strong,#pot strong{font-size:.88rem}#pot{padding:5px 9px}#coins button>svg{width:17px;height:17px}
 }
 @media(max-height:740px) and (max-width:760px){
  .ticket{gap:6px;padding:8px 11px}.strip{margin:7px 0}#board{height:calc(100dvh - 422px);min-height:217px}

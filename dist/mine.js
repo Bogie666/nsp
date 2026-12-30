@@ -27,7 +27,7 @@ function mined(results){
  showOutcome(r,results.length)
  tone(r.hit?480:240,r.hit?1500:150)
 }
-// Follow the clock so the real draw, payout and cat reaction share one deadline.
+// Follow the clock so the real draw, payout and mascot reaction share one deadline.
 function startReveal(id,deadline,replay=false){
  endReveal()
  const winner=Miner.winner(s,m.symbol,id)
