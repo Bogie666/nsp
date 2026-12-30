@@ -181,11 +181,15 @@ function historyView(){
 }
 const tradeHelp=()=>modal('help','How to play COYN Flip','<p><b>Follow the live round.</b> The timer counts down to the next 10-second round. The center line marks the opening price. The pot belongs to the live round.</p><p><b>Pick a future column.</b> Next is selected by default. Pick a practice SOL amount, then Long for a higher close or Short for a lower close. You can cancel before the round opens.</p><p><b>Watch the split.</b> Multipliers include your entry and change as simulated players join. They lock at the start. A 2× win on 0.05 SOL returns 0.10 SOL in total.</p><p>Ties and one-sided pools refund the entry. Check <b>My plays</b> for your results.</p><small>Prices and other players are simulated. No wallet or real SOL required.</small>')
 
-setInterval(()=>tick(),80)
-document.addEventListener('visibilitychange',()=>tick(true))
-window.addEventListener('resize',()=>{strip();tick(true)})
+// Both views must be initialized before any callback can settle a round.
+function startGameLoop(){
+ setInterval(()=>tick(),80)
+ document.addEventListener('visibilitychange',()=>tick(true))
+ window.addEventListener('resize',()=>{strip();tick(true)})
+ startChart()
+}
 // Each lane advances one ten-second interval when the countdown resets.
-;(()=>{
+function startChart(){
 const chart=$('chart'),g=chart.getContext('2d'),quiet=matchMedia('(prefers-reduced-motion:reduce)').matches
 let w,h,startX,lane,edge,pad,compact,last=0,extent=0,prior,previous,slideAt=-9000,asset=''
 function resize(){
@@ -280,4 +284,4 @@ function loop(t){
  g.fillText(label(live),labelX-1,py+1,w-edge-5)
 }
 requestAnimationFrame(loop)
-})()
+}

@@ -7,10 +7,10 @@ COYN is a browser-based practice arcade. Pick Long or Short in Flip, select bloc
 From the repository root, serve the static app with Python 3.
 
 ```sh
-python3 -m http.server 8000 --bind 127.0.0.1 --directory dist
+python3 -m http.server 3000 --bind 127.0.0.1 --directory dist
 ```
 
-Open [COYN](http://127.0.0.1:8000/) in your browser. The `dist/` directory contains the editable HTML, CSS, JavaScript, and assets. No build step is required.
+Open [COYN](http://127.0.0.1:3000/) in your browser. The `dist/` directory contains the editable HTML, CSS, JavaScript, and assets. No build step is required.
 
 ## Run the tests
 
@@ -19,3 +19,9 @@ With Node.js installed, run the following from the repository root.
 ```sh
 node --test tests.js
 ```
+
+## Deploy to Vercel
+
+Import the repository with the root directory set to `.` and the framework preset set to **Other**. Keep the build and output overrides off. The checked-in `vercel.json` runs the tests before publishing only `dist/`. No environment variables are required.
+
+For a manual production deployment, run `npx vercel --prod` from the repository root and select the project when prompted.

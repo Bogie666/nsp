@@ -182,4 +182,5 @@ $('reactor').onclick=()=>{
 $('help').onclick=$('how').onclick=()=>s.mode==='mining'?mineHelp():tradeHelp()
 const launchOnLoad=location.hash==='#launch'
 sound();route()
+startGameLoop()
 if(launchOnLoad)launch()
