@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111419">
+<title>COYN Flip · Every coin is a game.</title>
+<link rel="icon" href="coin.svg"><link rel="stylesheet" href="play.css">
+<link rel="stylesheet" href="mine.css">
+<link rel="stylesheet" href="coyn.css">
+<link rel="preload" as="image" href="reactions.png">
+<link rel="stylesheet" href="reactions.css">
+</head>
+<body>
+<header><div class="wrap head">
+ <a class="coyn" href="./" aria-label="COYN home"><img src="coyn.svg" alt="coyn." width="209" height="64"></a>
+ <nav>
+  <button id="play" aria-current="page" aria-label="COYN Flip, Long/Short" title="Long/Short"><i data-i="higher"></i>Flip</button>
+  <button id="mining"><i data-i="mine"></i>Mine<span id="activeMine" hidden></span></button>
+  <button id="markets"><i data-i="market"></i>Markets</button>
+  <button id="mobileHistory"><i data-i="history"></i>My plays</button>
+  <button id="stats"><i data-i="cup"></i>Stats</button>
+ </nav>
+ <div class="tools"><button id="launch" aria-label="Launch token"><i data-i="rocket"></i>Launch<span>token</span></button><button id="sound" aria-label="Enable sound"></button><button id="help" aria-label="How to play"><i data-i="help"></i></button>
+ <button id="wallet" aria-label="Practice balance and refill"><span id="sol"></span><b id="balance">5.00 SOL</b><i data-i="plus"></i></button></div>
+</div></header>
+<main class="wrap">
+ <div class="strip"><div role="group" aria-label="Markets" id="coins"></div><button id="more"><i data-i="plus"></i>More</button><div class="practice">Practice mode</div></div>
+ <button id="identity" hidden><span id="identityIcon"></span><span><b id="tokenName"></b><small id="tagline"></small></span><i data-i="help"></i></button>
+ <div id="trading">
+ <div class="layout">
+  <div class="main">
+   <div class="row">
+    <div class="leader card"><span id="champ" class="cat" aria-hidden="true"></span><div><strong id="lead"></strong><span id="price"></span></div></div>
+    <button id="pot" class="card"><strong id="total"></strong><span>Round pot</span></button>
+   </div>
+   <section id="board" aria-label="Rolling 10 second price chart">
+    <canvas id="chart"></canvas>
+    <div id="panes"></div>
+    <div id="timer"><b id="seconds"></b></div>
+    <div id="notice" role="status" hidden></div>
+   </section>
+  </div>
+  <section class="ticket card">
+   <div class="title"><h1 id="target">Next round</h1><span id="eta"></span></div>
+   <div id="split"><div class="summary"><span id="lpool"></span><span id="spool"></span></div><div id="meter"><i></i></div></div>
+   <div id="order">
+    <div id="cap" class="cap">Amount in practice SOL</div>
+    <div id="sizes" role="group" aria-label="Practice SOL amount"><button>0.01</button><button>0.02</button><button>0.05</button><button>0.1</button></div>
+    <div id="locked" hidden>
+     <div role="status"><strong id="chosen"></strong><span id="estimate"></span></div>
+     <button id="cancel" aria-label="Cancel entry">Cancel</button>
+    </div>
+    <div class="calls"><button id="long"><span>Long <i data-i="higher"></i></span><b></b><i class="cat" aria-hidden="true"></i></button>
+     <button id="short"><span>Short <i data-i="lower"></i></span><b></b><i class="cat tux" aria-hidden="true"></i></button></div>
+    <button hidden id="refill" class="primary">Refill practice SOL</button>
+   </div>
+   <p id="disclaimer">Pretend SOL · Simulated prices and players</p>
+  </section>
+ </div>
+ <div class="last card"><span>Recent rounds</span><div id="recent"></div><button id="history"><i data-i="history"></i><span>My plays</span><b id="pending" hidden></b></button></div>
+ </div>
+ <section id="mineView" hidden>
+  <div class="mineMain">
+   <div class="drop card">
+    <div id="mineClock"><b id="left"></b></div>
+    <div class="clockText"><span id="drawLabel">Next draw</span><strong id="draw">60s</strong></div>
+    <div><span>Round pot</span><strong id="minePot"></strong></div>
+    <button id="reactor" aria-label="Reactor details"><span>Reactor</span><strong id="jack"></strong></button>
+   </div>
+   <div id="field" role="group" aria-label="25 mining blocks"></div>
+   <div class="minerBar"><span id="picked">0 selected</span><button id="randomFive">Quick pick 5</button><button id="every">Select all</button><button id="clear">Clear</button></div>
+  </div>
+  <section class="controls card">
+   <div class="cave"><i class="cat calico" aria-hidden="true"></i><h1 id="mineTitle">Mine SOL</h1><div class="prize"><div id="reward"></div><span>per winning block</span></div></div>
+   <div id="setupMine">
+    <div class="fieldRow"><strong>SOL per block</strong><span id="chance"></span></div>
+    <div class="group" id="cost"><button>0.01</button><button>0.02</button><button>0.05</button><button>0.1</button></div>
+    <div class="fieldRow"><strong>Rounds</strong><span>60s each</span></div>
+    <div class="group" id="repeats"><button>1</button><button>3</button><button>5</button></div>
+    <button class="primary" id="mineNow"></button>
+   </div>
+   <div id="running" hidden>
+    <div class="fieldRow"><strong id="jobTitle"></strong><span class="green">Mining</span></div>
+    <p id="jobInfo"></p><button id="stop" class="mutedButton">Stop after this draw</button>
+    <button id="backToPlay" class="primary">Play Flip</button>
+   </div>
+   <small class="mineFoot">Practice SOL · Simulated players and rewards</small>
+  </section>
+  <div class="card mineRecord">
+   <button id="lastMine" title="Replay last draw"><i data-i="history"></i><span id="lastBlock">Last draw</span></button>
+   <span id="earned"></span>
+   <button id="logMine"><i data-i="history"></i>My mines</button>
+  </div>
+ </section>
+ <div id="toast" role="status" hidden></div>
+ <div class="foot"><strong>Every coin is a game<span>.</span></strong><span>Practice mode · No real funds</span><button id="how">How to play</button></div>
+</main>
+<section id="outcomes" aria-label="Round results" role="status" aria-live="polite" aria-atomic="false"></section>
+<dialog id="modal" aria-labelledby="heading"><div class="dialoghead"><h2 id="heading"></h2><button id="close" aria-label="Close"><i data-i="close"></i></button></div><div id="inside"></div></dialog>
+<script src="engine.js"></script><script src="rounds.js"></script><script src="art.js"></script><script src="miner.js"></script><script src="reactions.js"></script><script src="play.js"></script><script src="launch.js"></script><script src="draw.js"></script><script src="mine.js"></script>
+</body></html>

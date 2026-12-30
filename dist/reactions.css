@@ -1,0 +1,67 @@
+/* Each outcome is a distinct pose. Keep the originals when there is a refund. */
+.cat[data-mood=win],.cat[data-mood=loss]{
+ background-image:url(reactions.png);
+ background-size:300% 200%;background-position:var(--column,0%) var(--row,0%);
+ clip-path:none;
+}
+.cat.tux{--column:50%}
+.cat.calico{--column:100%}
+.cat[data-mood=loss]{--row:100%}
+#outcomes{
+ position:fixed;pointer-events:none;z-index:20;
+ top:max(12px,env(safe-area-inset-top));left:50%;translate:-50% 0;
+ display:grid;justify-items:center;gap:9px;width:min(94vw,410px)
+}
+.outcome{
+ --tone:#e2e5ed;
+ display:flex;align-items:center;gap:14px;background:linear-gradient(105deg,color-mix(in srgb,var(--tone) 12%,#10151d),#12161e 75%);
+ border:1px solid color-mix(in srgb,var(--tone) 45%,#23262e);
+ border-radius:19px;box-shadow:0 10px 38px #0008;
+ padding:9px 22px 9px 13px;max-width:100%;line-height:1.35
+}
+.outcome[data-result=win]{--tone:var(--green)}
+.outcome[data-result=loss]{--tone:#ff8096}
+.outcome strong{display:block;color:var(--tone);font:700 clamp(1rem,4.35vw,1.27rem) Space;letter-spacing:-.4px}
+.outcome>div span{display:block;color:#d2d7e1;font-size:.84rem;font-weight:600}
+.portrait{position:relative;display:block;flex:none;width:clamp(54px,16vw,74px);aspect-ratio:1}
+.portrait .cat{width:100%}
+#catLineup{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center;padding:24px 0 19px}
+#catLineup .portrait{width:100%;margin-bottom:10px}
+#catLineup b{font:700 1.04rem Space}
+.tryPoses{display:flex;gap:10px}
+.tryPoses button{flex:1;height:46px;border-radius:12px;background:#303641;color:#f3f5fa}
+.tryPoses [aria-pressed=true]{background:var(--green);color:#0b1712}
+.tryPoses [data-pose=loss][aria-pressed=true]{background:var(--red);color:#240b11}
+@media(prefers-reduced-motion:no-preference){
+ .outcome{animation:resultIn .23s ease-out both,resultOut .27s 3s ease-in forwards}
+ .cat[data-mood=win]{animation:cheer .88s ease-in-out both}
+ .cat[data-mood=loss]{animation:sulk 1.25s ease-in-out both}
+ .portrait[data-effect=win]>i:not(.cat){
+   width:16%;height:16%;position:absolute;left:43%;top:41%;background:#f6ff88;
+   clip-path:polygon(50% 0,64% 35%,100% 50%,64% 65%,50% 100%,36% 65%,0 50%,36% 35%);
+   animation:glint .65s .13s ease-out both
+ }
+ .portrait>i:nth-child(2){--dx:-320%;--dy:-295%}
+ .portrait>i:nth-child(3){--dx:310%;--dy:-345%;animation-delay:.18s!important}
+ .portrait>i:nth-child(4){--dx:-364%;--dy:75%;animation-delay:.31s!important}
+ .portrait>i:nth-child(5){--dx:340%;--dy:32%;animation-delay:.35s!important}
+}
+@keyframes cheer{
+ 0%,51%,90%,100%{transform:translateY(0)}
+ 24%{transform:translateY(-12%) rotate(-5deg)}
+ 69%{transform:translateY(-6%) rotate(4deg)}
+}
+@keyframes sulk{
+ 0%{transform:none}
+ 19%{transform:translateY(6%) rotate(5deg)}
+ 32%,49%{transform:translate(-1.8%,6%) rotate(-3deg)}
+ 40%,57%{transform:translate(1.8%,6%) rotate(3deg)}
+ 75%,100%{transform:translateY(3%) rotate(-3deg)}
+}
+@keyframes glint{
+ from{opacity:0;transform:translate(0,0)}
+ 42%{opacity:1}
+ to{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(95deg)}
+}
+@keyframes resultIn{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes resultOut{from{opacity:1}to{opacity:0;transform:translateY(-8px)}}

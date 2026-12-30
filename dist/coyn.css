@@ -1,0 +1,59 @@
+:root{--lime:#c3ff42;--ink:#11160a}
+header{background:#111419;border-bottom:1px solid #ffffff10}
+a.coyn{display:flex;width:clamp(117px,11vw,149px);flex:none;align-items:center;line-height:1;transform:translateY(6%);border-radius:7px}
+.coyn img{width:100%;height:auto;display:block}
+a:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+nav [aria-current],nav [aria-current] i,.practice,#wallet i{color:var(--lime)}
+nav [aria-current]:after{background:var(--lime)}
+#launch{background:var(--lime);color:var(--ink);font-weight:700;box-shadow:inset 0 1px #fff6}
+#launch:hover{filter:brightness(1.04);box-shadow:0 0 20px #c3ff4221}
+#coins [data-asset][aria-pressed=true]{background:color-mix(in srgb,var(--accent) 9%,#1c2128);color:var(--accent)}
+#trading #sizes button[aria-pressed=true]{background:#c3ff421c;box-shadow:inset 0 0 0 1px #c3ff426e;color:var(--lime)}
+.practice:before{box-shadow:0 0 12px #c3ff4255}
+#inside .primary:not(#confirmLaunch),#refill{background:var(--lime);color:var(--ink)}
+.foot strong{color:#f7f8fb;letter-spacing:-.2px;font-weight:600}
+.foot strong span{color:var(--lime)}
+dialog{border-top:2px solid #c3ff4299}
+#heading{letter-spacing:-.65px}
+#inside .launchMotto{font:700 1.24rem Space;letter-spacing:-.55px;color:var(--lime);margin:0 0 6px}
+@media(max-width:970px){a.coyn{width:100px}}
+@media(max-width:760px){
+ a.coyn{width:clamp(97px,28vw,124px)}
+ #play,#mobileHistory{flex:1}
+ nav>*{font-size:.75rem}
+ #coins [data-asset="COYN"]{flex:1.19}
+ #launch i{display:inline-flex}
+ .head .tools{gap:7px}
+}
+@media(max-width:410px){
+ nav>*{font-size:.7rem}
+ .head .tools{gap:4px}
+ #coins [data-asset="COYN"]{flex:1.25}
+}
+@media(max-width:369px){
+ #launch i{display:none}
+ nav>*{font-size:.71rem}
+ #coins button{font-size:.78rem;gap:3px;padding-inline:1px}
+ #more{padding-inline:7px}
+ #coins button>svg{width:17px;height:17px}
+}
+
+/* One square cell per kitten, shared by Flip and Mine. */
+.cat{
+ display:block;flex:none;aspect-ratio:1;
+ background:url(cats.png) no-repeat left center / 300% 100%;
+}
+.cat.tux{background-position:50.5% center;clip-path:inset(0 0 2% .8%)}
+.cat.calico{background-position:right center;clip-path:inset(0 0 2% .4%)}
+.cave .calico{
+ position:absolute;bottom:-3%;right:3%;height:98%;max-width:44%;z-index:-1;
+ filter:drop-shadow(0 0 12px #a369ff66)
+}
+@media(max-width:760px){
+ .cave .calico{right:6%;height:104%;bottom:-6%;max-width:22%}
+}
+@media(max-width:365px){
+ .cave .calico{right:3%}
+ .cave{gap:9px}
+ .calls .cat{width:43%}
+}
