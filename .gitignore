@@ -1,1 +1,10 @@
 .vercel
+.last-deploy.json
+
+node_modules/
+.localnet/
+.keeper-state.json
+program/target/
+program/.cargo/
+.vercel/
+*.log

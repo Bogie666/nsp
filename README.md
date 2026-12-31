@@ -1,6 +1,9 @@
 # COYN
 
-COYN is a browser-based practice arcade. Pick Long or Short in Flip, select blocks in Mine, or create a custom token to try both games with your own artwork. Prices, balances, mining rewards, and token launches are simulated. The demo uses no wallet or on-chain transactions.
+COYN has two surfaces:
+
+- **Practice arcade** (`dist/index.html`): the original browser demo. Pick Long or Short in Flip, select blocks in Mine, or create a custom token to try both games with your own artwork. Prices, balances, mining rewards, and token launches there are simulated.
+- **Live SOL** (`dist/live.html`): real Phantom/Solflare wallet, real SOL balance, on-chain Flip/Mine rounds against the `coyn_arena` Solana program, and real SPL token launches with Metaplex metadata. See `docs/DEPLOYMENT.md` and `docs/TOKENOMICS.md`.
 
 ## Run locally
 
@@ -19,6 +22,10 @@ With Node.js installed, run the following from the repository root.
 ```sh
 node --test tests.js
 ```
+
+## On-chain program and live mode
+
+The Anchor-free Rust program lives in `program/`; the browser client and live page live in `app/` and `dist/live.html`. Build and localnet test commands, deployment steps, and the current trust boundaries are in `docs/DEPLOYMENT.md`. The COYN token plan (fair launch, locked LP, fee-funded buyback-and-burn) is in `docs/TOKENOMICS.md`.
 
 ## Deploy to Vercel
 

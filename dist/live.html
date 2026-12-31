@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>COYN Live · Real SOL</title>
+<link rel="icon" href="token.png">
+<link rel="stylesheet" href="coyn.css">
+<link rel="stylesheet" href="live.css">
+</head>
+<body>
+<header><div class="wrap head">
+ <a class="coyn" href="index.html" aria-label="COYN home"><img src="coyn.svg" alt="coyn." width="209" height="64"></a>
+ <nav>
+  <a href="index.html">Practice</a>
+  <a href="live.html" aria-current="page">Live SOL</a>
+  <button id="connectWallet">Connect Wallet</button>
+ </nav>
+</div></header>
+<main class="wrap liveWrap">
+ <section class="liveHero card">
+  <div>
+   <span class="eyebrow">On-chain arena · Solana</span>
+   <h1>COYN Live</h1>
+   <p class="muted">Non-custodial SOL rounds. Your wallet signs every entry. Payouts come from the program vault.</p>
+  </div>
+  <div class="walletBox">
+   <span id="walletAddress" class="mono">Not connected</span>
+   <strong id="walletBalance">— SOL</strong>
+   <span id="clusterLabel" class="muted"></span>
+   <button id="disconnectWallet" hidden>Disconnect</button>
+  </div>
+ </section>
+
+ <section class="setup card" id="setup">
+  <label>RPC endpoint <input id="rpcInput" spellcheck="false"></label>
+  <button id="saveRpc">Use RPC</button>
+  <span id="programStatus" class="muted"></span>
+ </section>
+
+ <div class="liveGrid">
+  <section class="card panel">
+   <div class="panelHead"><h2>Flip · SOL/USD</h2><span id="flipCountdown" class="pill">—</span></div>
+   <div id="flipState" class="muted">Loading round…</div>
+   <div class="statRow">
+    <div><span>Start</span><strong id="flipStart">—</strong></div>
+    <div><span>Live</span><strong id="flipLive">—</strong></div>
+    <div><span>Long pool</span><strong id="flipLong">—</strong></div>
+    <div><span>Short pool</span><strong id="flipShort">—</strong></div>
+   </div>
+   <div class="amountRow">
+    <label>SOL <input id="flipAmount" type="number" min="0.001" step="0.001" value="0.01"></label>
+    <button id="flipLongBtn" class="longBtn">Long</button>
+    <button id="flipShortBtn" class="shortBtn">Short</button>
+   </div>
+   <p id="flipMsg" class="muted small"></p>
+   <div id="flipClaims" class="claims"></div>
+  </section>
+
+  <section class="card panel">
+   <div class="panelHead"><h2>Mine · 25 blocks</h2><span id="mineCountdown" class="pill">—</span></div>
+   <div id="mineState" class="muted">Loading round…</div>
+   <div id="mineField" class="mineField"></div>
+   <div class="amountRow">
+    <label>SOL / block <input id="mineAmount" type="number" min="0.001" step="0.001" value="0.01"></label>
+    <span id="mineCost" class="muted">0 selected</span>
+    <button id="mineBtn">Place entry</button>
+    <button id="mineClear">Clear</button>
+   </div>
+   <p id="mineMsg" class="muted small"></p>
+   <div id="mineClaims" class="claims"></div>
+  </section>
+ </div>
+
+ <section class="card panel">
+  <div class="panelHead"><h2>Launch an on-chain token</h2><span class="pill">SPL + Metaplex</span></div>
+  <p class="muted small">Creates a real SPL mint, mints the initial supply to your wallet, and writes Metaplex metadata. You pay rent and network fees. Supply is fixed; no minting after launch.</p>
+  <div class="launchGrid">
+   <label>Name <input id="tokenName" maxlength="32" placeholder="My Coin"></label>
+   <label>Ticker <input id="tokenSymbol" maxlength="10" placeholder="COYN"></label>
+   <label>Supply <input id="tokenSupply" type="number" min="1" step="1" value="1000000000"></label>
+   <label>Decimals <input id="tokenDecimals" type="number" min="0" max="9" value="6"></label>
+  </div>
+  <button id="launchBtn" class="primary">Launch token on Solana</button>
+  <p id="launchMsg" class="muted small"></p>
+  <div id="launchResult" class="mono small"></div>
+ </section>
+
+ <p class="muted small footNote">Live rounds use real SOL and a keeper-posted SOL/USD price at start and settlement. The on-chain program enforces escrow, pool accounting, fees, and payouts. Keep amounts small while this is new.</p>
+</main>
+<script src="live.bundle.js?v=4"></script>
+</body>
+</html>
