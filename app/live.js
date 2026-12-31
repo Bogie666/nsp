@@ -144,6 +144,7 @@ async function refreshFlip() {
   $('flipCountdown').textContent = `${Math.max(0, target * 10 - now)}s`;
   if (!config) {
     $('flipState').textContent = 'Program is not initialized on this cluster yet.';
+    $('flipLive').textContent = livePrice ? `$${livePrice.toFixed(2)}` : '—';
     $('flipLongBtn').disabled = true; $('flipShortBtn').disabled = true;
     return;
   }
@@ -151,6 +152,7 @@ async function refreshFlip() {
   const data = await readAccount(key);
   if (!data) {
     $('flipState').textContent = `Waiting for keeper to open round ${target}…`;
+    $('flipLive').textContent = livePrice ? `$${livePrice.toFixed(2)}` : '—';
     $('flipLongBtn').disabled = true; $('flipShortBtn').disabled = true;
     return;
   }
