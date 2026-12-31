@@ -131,9 +131,11 @@ async function refreshConfig() {
   config = data ? decodeConfig(data) : null;
   const label = $('programStatus');
   if (!config) {
+    label.dataset.ready = 'false';
     label.textContent = `Program ${PROGRAM_ID.toBase58().slice(0, 8)}… not initialized on ${clusterName()}.`;
     return;
   }
+  label.dataset.ready = 'true';
   label.textContent = `Program ${PROGRAM_ID.toBase58().slice(0, 8)}… · fee ${(config.feeBps / 100).toFixed(2)}% · ${config.paused ? 'paused' : 'live'} · ${clusterName()}`;
 }
 

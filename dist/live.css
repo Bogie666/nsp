@@ -1,3 +1,27 @@
+@font-face{font-family:Inter;src:url(fonts/inter-400.woff2)}
+@font-face{font-family:Inter;font-weight:500;src:url(fonts/inter-500.woff2)}
+@font-face{font-family:Inter;font-weight:600;src:url(fonts/inter-600.woff2)}
+@font-face{font-family:Inter;font-weight:700;src:url(fonts/inter-700.woff2)}
+@font-face{font-family:Space;font-weight:700;src:url(fonts/space-grotesk-700.woff2)}
+@font-face{font-family:Mono;font-weight:500;src:url(fonts/ibm-plex-mono-500.woff2)}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#090e11;--card:#191e25;--line:#2a3039;--green:#61ffa2;--red:#ff6884;--dim:#a6adba;--border:#ffffff1a;--lime:#c3ff42;--ink:#11160a}
+body{margin:0;background:radial-gradient(ellipse at 40% 15%,#151d19 0,transparent 66%),var(--bg);font:500 16px Inter,Arial,sans-serif;color:#f7f8fb;min-height:100dvh;font-variant-numeric:tabular-nums}
+button,a,input{appearance:none;background:none;padding:0;font:inherit;color:inherit;cursor:pointer;border:0;text-decoration:none}
+button,a{font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:background .15s,filter .14s,transform .14s}
+button:hover:not(:disabled),a:hover{filter:brightness(1.12)}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{cursor:default;opacity:.52}
+:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+[hidden]{display:none!important}
+.wrap{width:min(92%,1260px);margin:auto}
+header{background:#10141af5;border-bottom:1px solid #ffffff10;position:sticky;top:0;z-index:20}
+.head{display:flex;align-items:center;height:76px;gap:clamp(18px,5vw,64px)}
+.coyn img{width:100%;height:auto;display:block}
+.head nav{display:flex;align-items:center;gap:26px;margin-left:auto}
+.head nav a,.head nav button{font-size:.94rem;font-weight:600;color:#a6adba}
+.head nav a[aria-current]{color:var(--lime)}
+a{color:inherit}
 .liveWrap{padding:24px 0 60px}
 .liveHero{display:flex;justify-content:space-between;gap:24px;align-items:center;padding:24px;margin-bottom:16px}
 .eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--green,#54e39a)}
@@ -37,3 +61,91 @@ label{font-size:12px}
 .footNote{margin-top:14px}
 a{color:inherit}
 @media(max-width:800px){.liveGrid{grid-template-columns:1fr}.launchGrid{grid-template-columns:1fr 1fr}.liveHero{flex-direction:column;align-items:flex-start}.walletBox{align-items:flex-start}}
+
+/* Live page base polish: inherit play.css dark theme + theme variables */
+.liveWrap{width:min(92%,1080px);margin:0 auto;padding:24px 0 64px}
+.liveHero .muted{max-width:560px;line-height:1.55}
+.walletBox strong{color:#f7f8fb}
+.setup input{flex:1;min-width:220px;padding:10px 12px;border-radius:9px;border:1px solid var(--border,#2a313c);background:#0e1218;color:#f7f8fb;font:inherit;outline:none}
+.setup input:focus{border-color:var(--lime,#c3ff42)}
+#saveRpc,#connectWallet{background:var(--lime,#c3ff42);color:#11160a;font-weight:700;border-radius:9px;padding:9px 14px;height:38px}
+#connectWallet{height:40px}
+#disconnectWallet{border:1px solid var(--border,#2a313c);border-radius:8px;padding:6px 10px;color:#f7f8fb}
+#programStatus{color:#a6adba}
+.liveGrid{gap:16px}
+.card{background:linear-gradient(180deg,#191e25,#141920);border:1px solid #ffffff12;border-radius:16px;box-shadow:0 12px 28px #0004}
+.panelHead h2,.liveHero h1{color:#f7f8fb}
+.pill{background:#0e1218;color:#a6adba}
+.statRow span{color:#a6adba}
+.statRow strong{color:#f7f8fb}
+.amountRow label{color:#a6adba}
+.amountRow input{background:#0e1218;color:#f7f8fb;border-color:#303845}
+.amountRow input:focus{outline:none;border-color:var(--lime,#c3ff42)}
+.longBtn,.shortBtn{height:38px;font-weight:700}
+.mineField button{color:#c7ceda}
+.mineField button b{color:#f7f8fb}
+.mineField button:disabled{opacity:.55}
+.claimRow{background:#0e1218;color:#dbe1ea}
+.claimRow button{border:1px solid var(--border,#2a313c);border-radius:7px;padding:6px 10px;color:#f7f8fb}
+.footNote{color:#8e98a7;max-width:760px;line-height:1.55}
+.launchGrid label{color:#a6adba}
+.launchGrid input{color:#f7f8fb}
+.launchGrid input:focus{outline:none;border-color:var(--lime,#c3ff42)}
+@media(max-width:760px){
+ .head{height:auto;min-height:64px;padding:10px 0;gap:10px 14px;flex-wrap:nowrap}
+ .head nav{height:auto;gap:14px;margin-left:auto}
+ .head nav a,.head nav button{font-size:.8rem}
+ a.coyn{width:96px}
+ .liveWrap{padding:16px 0 40px}
+ .liveHero{padding:20px;gap:14px}
+ .liveHero h1{font-size:29px}
+ .walletBox{min-width:0;width:100%;align-items:flex-start;gap:4px}
+ .setup{padding:12px;gap:8px}
+ .setup input{min-width:0;width:100%;flex:1 1 100%}
+ .statRow{grid-template-columns:repeat(2,1fr);gap:10px 12px}
+ .statRow span,.statRow strong{font-size:12px;white-space:normal}
+ .statRow strong{font-size:15px}
+ .panel{padding:16px}
+ .amountRow{gap:8px}
+ .amountRow label{width:100%}
+ .amountRow input{flex:1;width:auto}
+ .launchGrid{grid-template-columns:1fr 1fr}
+}
+
+/* Mobile polish and status banner */
+.head nav a,.head nav button{white-space:nowrap}
+.head nav a[aria-current]{position:relative}
+.head nav a[aria-current]:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:2px;border-radius:2px;background:var(--lime)}
+#programStatus{flex-basis:100%;font-size:12px;line-height:1.45;border-radius:8px}
+#programStatus[data-ready="false"]{background:#2b2113;border:1px solid #65491b;color:#ffd28a;padding:8px 10px}
+#programStatus[data-ready="true"]{color:#61ffa2}
+@media(max-width:760px){
+ .head{gap:12px}
+ a.coyn{width:88px}
+ .head nav{gap:12px}
+ .head nav a,.head nav button{font-size:.8rem}
+ #connectWallet{padding:0 9px;height:34px;border-radius:8px}
+ .liveWrap{padding:14px 0 40px}
+ .liveHero{padding:16px;gap:10px}
+ .liveHero h1{font-size:26px;margin:4px 0 6px}
+ .liveHero .muted{font-size:14px;line-height:1.45}
+ .walletBox{gap:3px}
+ .walletBox strong{font-size:19px}
+ .setup{padding:12px 14px;gap:8px;flex-wrap:wrap;align-items:center}
+ .setup label{flex:0 0 100%;color:#a6adba}
+ .setup input{flex:1 1 auto;width:auto;min-width:0;height:38px}
+ #saveRpc{flex:0 0 auto;height:38px;padding:0 12px}
+ .panel{padding:15px}
+ .panelHead h2{font-size:19px}
+ .statRow{gap:10px 8px}
+ .statRow span{font-size:11px}
+ .statRow strong{font-size:15px}
+ .amountRow input{height:38px}
+ .longBtn,.shortBtn{flex:1;height:40px}
+}
+@media(max-width:380px){
+ a.coyn{width:80px}
+ .head nav{gap:9px}
+ .head nav a,.head nav button{font-size:.74rem}
+ #connectWallet{padding:0 7px}
+}
